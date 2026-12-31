@@ -263,10 +263,19 @@ in its launcher. Chrome is optional.
 When migrating from `p30-chrome-vsp` 1-3 or earlier, first remove that package
 with `sudo pacman -R p30-chrome-vsp` to release the shared library path.
 Build and install `p30-gbm` with `makepkg -si` in its recipe directory.
-Chrome 159 users can then install `p30-chrome-vsp` 1-4 and restart Chrome
-from the desktop. This launcher enables AcceleratedVideoEncoder and
-ChromeOSHWVBREncoding. To remove Chrome while keeping the backend, use
-`sudo pacman -R p30-chrome-vsp p30-chrome` if both packages are installed.
+
+Install your preferred browser separately. For example, to select the backend
+for one Chromium desktop launcher, keep its existing arguments and prefix
+the executable with the two GBM variables:
+
+```ini
+Exec=/usr/bin/env GBM_BACKENDS_PATH=/usr/lib/p30/gbm GBM_BACKEND=p30 /usr/bin/chromium %U
+```
+
+For Chrome or Thorium, use the executable and arguments from its own launcher.
+Chrome 159 encoding tests also used
+`--enable-features=AcceleratedVideoEncoder,ChromeOSHWVBREncoding`.
+Available codecs depend on the browser build. Restart the browser fully.
 
 For direct testing from the driver repository use
 
